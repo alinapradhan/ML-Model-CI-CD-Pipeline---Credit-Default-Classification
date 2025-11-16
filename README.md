@@ -10,7 +10,7 @@ A complete, production-ready ML pipeline for credit default classification featu
 - **CI/CD** with GitHub Actions
 - **Containerization** with Docker
 
-## 🎯 Project Overview
+##  Project Overview
 
 This project implements an end-to-end ML pipeline for predicting credit defaults using tabular classification. The pipeline follows MLOps best practices with reproducible data versioning, automated testing, and continuous deployment.
 
@@ -22,7 +22,7 @@ This project implements an end-to-end ML pipeline for predicting credit defaults
 - **Production-Ready**: Docker containerization and health checks
 - **CI/CD**: Automated testing, building, and deployment to staging
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 .
@@ -51,7 +51,7 @@ This project implements an end-to-end ML pipeline for predicting credit defaults
 
 ```
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 
@@ -59,29 +59,6 @@ This project implements an end-to-end ML pipeline for predicting credit defaults
 - Docker (optional, for containerization)
 - Git
 
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/alinapradhan/random-repo.git
-   cd random-repo
-   ```
-
-2. **Create a virtual environment**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Initialize DVC** (already done, but for reference)
-   ```bash
-   dvc init
-   ```
 
 ### Generate Data
 
@@ -137,7 +114,7 @@ The API will be available at:
 - Interactive docs: http://localhost:8000/docs
 - Alternative docs: http://localhost:8000/redoc
 
-## 🐳 Docker Deployment
+##  Docker Deployment
 
 ### Build Docker Image
 
@@ -219,7 +196,7 @@ curl -X POST http://localhost:8000/batch_predict \
   }'
 ```
 
-## 🔄 CI/CD Pipeline
+## CI/CD Pipeline
 
 The GitHub Actions workflow automatically:
 
@@ -240,7 +217,7 @@ The pipeline runs on:
 - Push to `main` or `copilot/*` branches
 - Pull requests to `main`
 
-## 📈 Model Performance
+##  Model Performance
 
 The XGBoost model achieves the following metrics on the test set:
 
@@ -252,7 +229,7 @@ The XGBoost model achieves the following metrics on the test set:
 
 These metrics are saved in `models/metrics.json` after training.
 
-## 🗂️ Data Versioning with DVC
+##  Data Versioning with DVC
 
 Track data changes:
 
@@ -275,7 +252,7 @@ Pull data from remote:
 dvc pull
 ```
 
-## 🧪 Testing
+##  Testing
 
 The project includes comprehensive tests:
 
@@ -296,7 +273,7 @@ python -m pytest tests/test_train.py -v
 python -m pytest tests/test_api.py -v
 ```
 
-## 📋 Dataset Schema
+##  Dataset Schema
 
 The credit default dataset includes the following features:
 
@@ -319,7 +296,7 @@ The credit default dataset includes the following features:
 | bankruptcy_flag | int | Bankruptcy flag | 0 or 1 |
 | **default** | int | **Target: Default (1) or No Default (0)** | 0 or 1 |
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 - **ML Framework**: scikit-learn, XGBoost
 - **API Framework**: FastAPI, Uvicorn
@@ -330,7 +307,6 @@ The credit default dataset includes the following features:
 - **Containerization**: Docker
 - **Model Serialization**: joblib
 
-## 📝 Development Guide
 
 ### Adding New Features
 
@@ -341,56 +317,10 @@ The credit default dataset includes the following features:
 5. CI/CD pipeline validates changes
 6. Merge after approval
 
-### Model Retraining
 
-To retrain with new data:
 
-```bash
-# Generate new data or update existing
-python src/ml_pipeline/generate_data.py --output data/credit_default.csv
-
-# Track with DVC
-dvc add data/credit_default.csv
-git add data/credit_default.csv.dvc
-
-# Retrain model
-python src/ml_pipeline/train.py --data data/credit_default.csv
-
-# Commit changes
-git add models/
-git commit -m "Retrain model with new data"
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
+##  License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🔗 Resources
 
-- [FastAPI Documentation](https://fastapi.tiangolo.com/)
-- [DVC Documentation](https://dvc.org/doc)
-- [XGBoost Documentation](https://xgboost.readthedocs.io/)
-- [scikit-learn Documentation](https://scikit-learn.org/)
-
-## 💡 Next Steps
-
-Potential improvements:
-- [ ] Add MLflow for experiment tracking
-- [ ] Implement model monitoring
-- [ ] Add data drift detection
-- [ ] Deploy to cloud platform (AWS/GCP/Azure)
-- [ ] Add model A/B testing
-- [ ] Implement feature store
-- [ ] Add automated retraining pipeline
-
----
-
-**Note**: This is a demo project for learning MLOps concepts. The dataset is synthetic and for educational purposes only.
