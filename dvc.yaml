@@ -1,0 +1,21 @@
+stages:
+  generate_data:
+    cmd: python src/ml_pipeline/generate_data.py --output data/credit_default.csv --n-samples 10000
+    deps:
+      - src/ml_pipeline/generate_data.py
+    outs:
+      - data/credit_default.csv
+    
+  train_model:
+    cmd: python src/ml_pipeline/train.py --data data/credit_default.csv --model-type xgboost --model-dir models
+    deps:
+      - src/ml_pipeline/train.py
+      - src/ml_pipeline/preprocessing.py
+      - data/credit_default.csv
+    outs:
+      - models/model.joblib
+      - models/preprocessor.joblib
+      - models/metadata.json
+    metrics:
+      - models/metrics.json:
+          cache: false
