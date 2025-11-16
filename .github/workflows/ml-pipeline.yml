@@ -6,10 +6,17 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+  actions: read
+
 jobs:
   test:
     name: Run Tests
     runs-on: ubuntu-latest
+    
+    permissions:
+      contents: read
     
     steps:
     - uses: actions/checkout@v4
@@ -41,6 +48,9 @@ jobs:
     name: Build Docker Image
     runs-on: ubuntu-latest
     needs: test
+    
+    permissions:
+      contents: read
     
     steps:
     - uses: actions/checkout@v4
@@ -78,6 +88,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/copilot/')
+    
+    permissions:
+      contents: read
+      actions: write
     
     steps:
     - uses: actions/checkout@v4
